@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FreshCart Pro | Online Grocery Store</title>
+<meta name="description" content="FreshCart Pro online grocery store">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="nav">
+    <a class="brand" href="index.html">🛒 Fresh<span>Cart</span></a>
+    <div class="search"><input id="search" placeholder="Search groceries..." oninput="renderProducts()"><button>⌕</button></div>
+    <button class="cartBtn" onclick="openCart()">Cart <b id="cartCount">0</b></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="heroInner">
+    <span class="eyebrow">FRESH • FAST • SIMPLE</span>
+    <h1>Groceries for your everyday life.</h1>
+    <p>Fresh produce, dairy, staples and snacks — with simple online ordering and WhatsApp checkout.</p>
+    <a class="primary" href="#shop">Start Shopping</a>
+  </div>
+</section>
+
+<main class="container" id="shop">
+  <div class="sectionHead"><div><span class="eyebrow dark">OUR STORE</span><h2>Shop by category</h2></div><span id="productCount" class="muted"></span></div>
+  <div id="categories" class="chips"></div>
+  <div id="products" class="products"></div>
+
+  <section class="benefits">
+    <div>🚚<b>Local delivery</b><span>Set your delivery area</span></div>
+    <div>🥬<b>Fresh selection</b><span>Everyday essentials</span></div>
+    <div>💬<b>WhatsApp orders</b><span>Quick customer support</span></div>
+  </section>
+</main>
+
+<footer><div class="footerGrid">
+  <div><a class="brand footerBrand" href="#">🛒 Fresh<span>Cart</span></a><p>Professional grocery storefront.</p></div>
+  <div><h4>Store</h4><p>Fresh produce<br>Dairy & eggs<br>Staples<br>Snacks</p></div>
+  <div><h4>Contact</h4><p>+91 XXXXX XXXXX<br>yourstore@email.com</p></div>
+</div></footer>
+
+<div id="cartModal" class="modal" onclick="if(event.target===this)closeCart()">
+  <div class="modalBox">
+    <button class="close" onclick="closeCart()">×</button>
+    <h2>Your Cart</h2><div id="cartItems"></div>
+    <div class="total" id="cartTotal">₹0</div>
+    <input id="customerName" class="field" placeholder="Full name">
+    <input id="customerPhone" class="field" placeholder="Phone number">
+    <textarea id="customerAddress" class="field" placeholder="Delivery address"></textarea>
+    <button class="primary full" onclick="placeWhatsAppOrder()">Order on WhatsApp</button>
+    <p class="tiny">Online payment can be connected later through a secure server-side payment integration.</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

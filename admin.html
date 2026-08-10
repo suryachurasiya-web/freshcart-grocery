@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FreshCart Admin</title><link rel="stylesheet" href="style.css">
+</head>
+<body class="adminBody">
+<header class="topbar"><div class="nav"><a class="brand" href="index.html">🛒 Fresh<span>Cart</span></a><span class="adminLabel">ADMIN DASHBOARD</span><button class="cartBtn" onclick="logout()">Logout</button></div></header>
+<main class="container admin">
+  <div id="loginPanel" class="adminCard">
+    <span class="eyebrow dark">SECURE LOGIN</span><h1>Store Admin</h1>
+    <p class="muted">Sign in with your Supabase admin account.</p>
+    <input id="email" class="field" type="email" placeholder="Admin email">
+    <input id="password" class="field" type="password" placeholder="Password">
+    <button class="primary full" onclick="login()">Sign in</button><p id="loginMsg" class="tiny"></p>
+  </div>
+
+  <div id="dashboard" hidden>
+    <div class="dashboardHead"><div><span class="eyebrow dark">CONTROL CENTER</span><h1>Store Dashboard</h1></div><button class="secondary" onclick="loadDashboard()">Refresh</button></div>
+    <div class="stats">
+      <div class="statCard"><span>Products</span><b id="statProducts">0</b></div>
+      <div class="statCard"><span>Orders</span><b id="statOrders">0</b></div>
+      <div class="statCard"><span>Revenue</span><b id="statRevenue">₹0</b></div>
+      <div class="statCard"><span>Pending</span><b id="statPending">0</b></div>
+    </div>
+
+    <section class="adminCard"><div class="dashboardHead"><h2>Product Management</h2><button class="primary" onclick="showProductForm()">+ Add product</button></div>
+      <div id="productForm" hidden class="formGrid">
+        <input id="pName" class="field" placeholder="Product name"><input id="pCategory" class="field" placeholder="Category">
+        <input id="pPrice" class="field" type="number" placeholder="Price"><input id="pUnit" class="field" placeholder="Unit e.g. 1 kg">
+        <input id="pImage" class="field" placeholder="Image URL">
+        <button class="primary" onclick="saveProduct()">Save product</button><button class="secondary" onclick="hideProductForm()">Cancel</button>
+      </div>
+      <div id="productTable" class="tableWrap"></div>
+    </section>
+
+    <section class="adminCard"><h2>Customer Orders</h2><div id="orderTable" class="tableWrap"></div></section>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script><script src="admin.js"></script>
+</body>
+</html>
